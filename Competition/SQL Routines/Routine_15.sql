@@ -3,7 +3,7 @@ Routine 15 - Back up the database
 PURPOSE      : Create a full backup of RentalLab with T-SQL and show it completed.
 DATABASE     : RentalLab (run from master)
 DEPENDENCIES : Routine_01.sql. Needs sysadmin.
-ASSUMPTIONS  : This SQL Server runs on Linux, so the backup is written on the server, not on the Windows computer running the GUI. Backup location is "/var/opt/mssql/backup/RentalLab_Full.bak".
+ASSUMPTIONS  : This SQL Server runs on Linux, so the backup is written on the server, not on the Windows computer running the GUI. Backup location is "/var/opt/mssql/backup/RentalLab_Full.bak". On Linux the SQL Server service account is the mssql user, and it needs write permission on /var/opt/mssql/backup/.
 EXPECTED     : Message 'BACKUP DATABASE successfully processed', one backup history row for RentalLab, and RESTORE VERIFYONLY reports the backup is valid.
 CLEANUP      : WITH INIT overwrites a file of the same name. Delete the .bak file on the server when finished.
 */
